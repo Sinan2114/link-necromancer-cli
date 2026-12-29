@@ -72,6 +72,30 @@ jobs:
       - name: Test
         run: pnpm test
 
+  macos:
+    name: Typecheck and Test on macOS
+    runs-on: macos-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Enable corepack
+        run: corepack enable
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "pnpm"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Test
+        run: pnpm test
+
   action-dist:
     name: Action bundle is up to date and self-contained
     runs-on: ubuntu-latest
