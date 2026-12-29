@@ -43909,7 +43909,7 @@ var SCANNABLE_EXTENSIONS = /* @__PURE__ */ new Set([
   ".adoc",
   ".asciidoc"
 ]);
-var WORKFLOW = /(?:^|\/)\.github\/workflows\/[^/]+\.ya?ml$/i;
+var WORKFLOW = /(?:^|\/)(?:\.github\/workflows\/[^/]+|action)\.ya?ml$/i;
 function isScannableFile(path7) {
   const p = path7.replace(/\\/g, "/");
   const segments = p.split("/");
@@ -75156,7 +75156,7 @@ function followedByPlaceholder(textAfter) {
 }
 
 // ../core/src/extract/index.ts
-var WORKFLOW_RE = /(?:^|\/)\.github\/workflows\/[^/]+\.ya?ml$/i;
+var WORKFLOW_RE = /(?:^|\/)(?:\.github\/workflows\/[^/]+|action)\.ya?ml$/i;
 function toPosixPath2(filePath) {
   const posix2 = path2.posix.normalize(filePath.replace(/\\/g, "/"));
   return posix2.replace(/^(?:\.\/)+/, "");
@@ -103935,7 +103935,9 @@ var DEFAULT_INCLUDE = Object.freeze([
   "**/*.{md,markdown,mdx,html,htm}",
   "**/package.json",
   // Workflow files hold `uses:` lines, which run code.
-  ".github/workflows/*.{yml,yaml}"
+  ".github/workflows/*.{yml,yaml}",
+  // Composite actions hold the same `uses:` lines.
+  "**/action.{yml,yaml}"
 ]);
 var DEFAULT_EXCLUDE = Object.freeze(["**/node_modules/**", "**/.git/**", ".necromancer/**"]);
 var FAIL_ON = ["vampire", "ghost", "zombie", "wanderer", "none"];

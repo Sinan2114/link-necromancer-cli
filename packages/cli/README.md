@@ -183,7 +183,7 @@ A finding meets the failure threshold when its verdict is at or above `failOn` (
 | Key | Default | Meaning |
 | --- | --- | --- |
 | `$schema` | none | Optional URL or path to [docs/necromancer.config.schema.json](../../docs/necromancer.config.schema.json) so editors can complete keys and check values as you type. Ignored by `necro`, which never downloads it. |
-| `include` | `["**/*.{md,markdown,mdx,html,htm}", "**/package.json", ".github/workflows/*.{yml,yaml}"]` | Globs relative to the current folder. If the original path does not match, the scanner also tries the lower-case path, so the default globs include `GUIDE.MD`. A list you set replaces the default list. See [Checking other file types](#checking-other-file-types). |
+| `include` | `["**/*.{md,markdown,mdx,html,htm}", "**/package.json", ".github/workflows/*.{yml,yaml}", "**/action.{yml,yaml}"]` | Globs relative to the current folder. If the original path does not match, the scanner also tries the lower-case path, so the default globs include `GUIDE.MD`. A list you set replaces the default list. See [Checking other file types](#checking-other-file-types). |
 | `exclude` | `["**/node_modules/**", "**/.git/**", ".necromancer/**"]` | Globs that leave files out. |
 | `ignoreUrls` | `[]` | Patterns matched against the whole canonical URL. `*` matches any run of characters and everything else is literal. A matching URL is reported as `unknown` with reason `skipped`. At most 200 patterns of at most 500 characters. |
 | `seance.enabled` | `true` | Run the séance: compare a page that answers 200 and has a known link date with its Wayback snapshot from that date. |
@@ -212,7 +212,7 @@ Example:
 
 ### Checking other file types
 
-The default `include` list has Markdown, HTML, `package.json` and workflow files. It does not have `.txt`, `.rst`, `.adoc` or `.asciidoc` files, even though `necro` can read them.
+The default `include` list has Markdown, HTML, `package.json`, workflow files and composite actions (`action.yml`). It does not have `.txt`, `.rst`, `.adoc` or `.asciidoc` files, even though `necro` can read them.
 
 `include` replaces the default list instead of adding to it. A list that adds a type must repeat the default patterns, or those files stop being checked. For example, `"include": ["**/*.rst"]` checks the `.rst` files and no Markdown file.
 
@@ -224,6 +224,7 @@ This config adds these types to the default list:
     "**/*.{md,markdown,mdx,html,htm}",
     "**/package.json",
     ".github/workflows/*.{yml,yaml}",
+    "**/action.{yml,yaml}",
     "**/*.{txt,rst,adoc,asciidoc}"
   ]
 }
